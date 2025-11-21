@@ -1,0 +1,871 @@
+\documentclass[conference]{IEEEtran}
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{algorithmic}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{multirow}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    filecolor=magenta,
+    urlcolor=cyan,
+}
+
+\makeatletter
+\def\@IEEEauthorhalign{\@IEEEauthordefaulttextstyle\relax\hfill}
+\makeatother
+
+\begin{document}
+
+\title{Comprehensive Analysis of Underwater Wireless Sensor Networks: Architecture, Challenges, and Technological Solutions}
+
+\author{
+    \parbox{0.3\textwidth}{\centering
+        \IEEEauthorblockN{Keshav Badaya}
+        \IEEEauthorblockA{
+            \textit{Dept. of Computer Science and Engineering} \\
+            \textit{IIIT Vadodara}  \\
+            202351065@iiitvadodara.ac.in
+        }
+    }
+    \hfill
+    \parbox{0.3\textwidth}{\centering
+        \IEEEauthorblockN{Anshul Gupta}
+        \IEEEauthorblockA{
+            \textit{Dept. of Information Technology} \\
+            \textit{IIIT Vadodara}  \\
+            202352306@iiitvadodara.ac.in
+        }
+    }
+    \hfill
+    \parbox{0.3\textwidth}{\centering
+        \IEEEauthorblockN{Shlok Kamlesh Chauhan}
+        \IEEEauthorblockA{
+            \textit{Dept. of Computer Science and Engineering} \\
+            \textit{IIIT Vadodara}  \\
+            202351131@iiitvadodara.ac.in
+        }
+    }
+    \\[1.5em]
+    \hspace*{\fill}
+    \parbox{0.3\textwidth}{\centering
+        \IEEEauthorblockN{SBND Abhijeet}
+        \IEEEauthorblockA{
+            \textit{Dept. of Computer Science and Engineering} \\
+            \textit{IIIT Vadodara}  \\
+            202351127@iiitvadodara.ac.in
+        }
+    }
+    \hspace*{\fill}
+    \parbox{0.3\textwidth}{\centering
+        \IEEEauthorblockN{Tushar Shukla}
+        \IEEEauthorblockA{
+            \textit{Dept. of Computer Science and Engineering} \\
+            \textit{IIIT Vadodara}  \\
+            202351149@iiitvadodara.ac.in
+        }
+    }
+    \hspace*{\fill}
+}
+
+\maketitle
+
+\begin{abstract}
+This comprehensive term paper provides an in-depth exploration and systematic analysis of the research survey ``Underwater sensor networks: Comparative analysis on applications, deployment and routing techniques'' by Gola and Gupta. Underwater Wireless Sensor Networks (UWSNs) have emerged as a critical research domain due to their immense potential in ocean exploration, environmental monitoring, disaster prevention, and defense applications. Covering over 70\% of Earth's surface, underwater environments present unique challenges that differentiate UWSNs from terrestrial wireless networks. This paper systematically examines the fundamental architecture of UWSNs, the complex underwater communication channel characteristics, diverse real-world applications, sophisticated node deployment strategies, and advanced routing protocols. We provide detailed comparative analyses, highlight research gaps, and discuss future directions. Our objective is to present a structured, accessible, and thorough understanding of current state-of-the-art in UWSNs, making complex concepts approachable for researchers and students alike. Supplementary materials and implementations are available in our GitHub repository.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Underwater Wireless Sensor Networks (UWSNs), Acoustic Communication, Deployment Techniques, Routing Protocols, Network Architecture, Performance Analysis, Research Challenges.
+\end{IEEEkeywords}
+
+\section{Introduction}
+\IEEEPARstart{T}{he} exponential growth in underwater exploration and monitoring applications has positioned Underwater Wireless Sensor Networks (UWSNs) as a pivotal research area in recent decades. The seminal survey by Gola and Gupta \cite{gola2020} comprehensively documents the evolution, current state, and future directions of this fascinating field. With oceans covering approximately 71\% of the Earth's surface and containing vast untapped resources, UWSNs serve as the technological bridge enabling humans to explore, monitor, and utilize these challenging environments.
+
+The fundamental distinction between UWSNs and their terrestrial counterparts lies in the communication medium. While radio frequency (RF) waves serve terrestrial networks effectively, they suffer from severe attenuation in underwater environments. This limitation necessitates the use of \textbf{acoustic waves} as the primary communication medium, introducing a unique set of challenges including high propagation delay, limited bandwidth, significant path loss, and complex noise environments.
+
+This term paper aims to deconstruct and elaborate upon the comprehensive survey by Gola and Gupta, providing detailed insights into:
+\begin{itemize}
+    \item The fundamental principles and challenges of underwater acoustic communication
+    \item Architectural models for organizing underwater sensor networks
+    \item Diverse application domains and their specific requirements
+    \item Strategic node deployment methodologies and their implications
+    \item Sophisticated routing protocols tailored for challenging underwater environments
+    \item Performance metrics and comparative analyses
+    \item Identified research gaps and future directions
+\end{itemize}
+
+Through systematic organization and detailed explanation, we transform complex research concepts into accessible knowledge, serving as both an educational resource and research reference.
+
+\section{Underwater Communication Fundamentals}
+
+\subsection{The Acoustic Communication Paradigm}
+The transition from electromagnetic to acoustic waves represents the cornerstone of underwater networking. Acoustic waves, while overcoming the rapid attenuation of RF signals in water, introduce their own complexities. The propagation speed of sound in water is approximately 1500 m/s, five orders of magnitude slower than light speed, resulting in substantial \textbf{propagation delays} of about 0.67 seconds per kilometer.
+
+The path loss in underwater acoustic channels is mathematically characterized by:
+\[ P_L(d,f) = d^k \cdot a(f)^d \]
+where \(d\) represents distance, \(f\) denotes frequency, \(k\) is the spreading factor (typically 1-2), and \(a(f)\) is the absorption coefficient.
+
+The absorption coefficient varies with frequency and can be approximated by:
+\[ 10\log a(f) = \frac{0.11f^2}{1 + f^2} + \frac{44f^2}{4100 + f^2} + 2.75 \times 10^{-4}f^2 + 0.003 \]
+for higher frequencies, and simpler models for lower frequencies.
+
+\subsection{Environmental Challenges and Limitations}
+
+\subsubsection{Multi-path Propagation}
+Underwater environments create complex multi-path scenarios where signals reflect off the surface, seabed, and other obstacles. This results in multiple signal copies arriving at different times, causing \textbf{inter-symbol interference (ISI)} that severely degrades communication reliability.
+
+\subsubsection{Noise Characteristics}
+The underwater acoustic channel experiences two primary noise types:
+\begin{itemize}
+    \item \textbf{Natural Noise:} Generated by marine life (dolphins, whales, snapping shrimp), seismic activities, tides, and rainfall
+    \item \textbf{Man-made Noise:} Produced by shipping activities, underwater construction, sonar systems, and industrial operations
+\end{itemize}
+
+\subsubsection{Doppler Spread}
+The relative motion between transmitter and receiver, combined with water currents, causes frequency shifts known as Doppler spread, further complicating signal reception and processing.
+
+\section{Architectural Models of UWSNs}
+
+The organization of sensor nodes significantly impacts network performance, coverage, and energy efficiency. Gola and Gupta categorize UWSN architectures into four distinct models, each with specific characteristics and applications.
+
+\subsection{1D Architecture: Autonomous Underwater Vehicles (AUVs)}
+In this model, autonomous vehicles operate as independent data collection units. Each AUV navigates through the water column, collects environmental data, and surfaces periodically to transmit information to base stations via radio or satellite links.
+
+\textbf{Characteristics:}
+\begin{itemize}
+    \item High mobility and flexibility
+    \item Suitable for exploratory missions and dynamic monitoring
+    \item Limited by vehicle battery life and surfacing requirements
+    \item Higher cost per node compared to static sensors
+\end{itemize}
+
+\textbf{Applications:} Oceanographic research, military reconnaissance, pipeline inspection.
+
+\subsection{2D Architecture: Seafloor-based Networks}
+This static architecture anchors sensor nodes to the ocean bottom, forming two-dimensional networks. Nodes organize into clusters with designated Cluster Heads (CHs) that aggregate data and communicate with surface sinks.
+
+\textbf{Characteristics:}
+\begin{itemize}
+    \item Stable network topology
+    \item Energy-efficient through clustering
+    \item Limited coverage to seafloor regions
+    \item Vulnerable to node failure and coverage holes
+\end{itemize}
+
+\textbf{Communication Modes:}
+\begin{itemize}
+    \item Horizontal: Intra-cluster communication using acoustic, optical, or RF
+    \item Vertical: Cluster Head to surface sink communication
+\end{itemize}
+
+\subsection{3D Architecture: Multi-depth Networks}
+Extending the 2D model, 3D architectures deploy sensors at various depths, creating volumetric coverage. This enables comprehensive environmental monitoring throughout the water column.
+
+\textbf{Communication Types:}
+\begin{itemize}
+    \item Inter-cluster: Communication between nodes at different depths
+    \item Intra-cluster: Node to Cluster Head communication
+    \item Vertical: Cluster Head to surface gateway communication
+\end{itemize}
+
+\textbf{Applications:} Water quality monitoring, thermocline studies, comprehensive ocean observation.
+
+\subsection{4D Architecture: Hybrid Mobile-Static Networks}
+The most advanced architecture combines static 3D networks with mobile elements like AUVs and Remotely Operated Vehicles (ROVs). This hybrid approach optimizes coverage, energy efficiency, and data collection reliability.
+
+\textbf{Key Features:}
+\begin{itemize}
+    \item Static nodes for continuous monitoring
+    \item Mobile nodes for data mulling and coverage gap filling
+    \item Adaptive communication (acoustic for long-range, RF for short-range)
+    \item Highest complexity and cost
+\end{itemize}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.9\linewidth]{uwsn_architecture.png}
+\caption{Comprehensive Architecture of Underwater Wireless Sensor Networks showing 1D, 2D, 3D, and 4D configurations.}
+\label{fig:arch}
+\end{figure}
+
+\section{Comprehensive Applications of UWSNs}
+
+UWSNs have diversified across numerous domains, each with specific requirements and challenges. The survey by Gola and Gupta extensively documents these applications, which we categorize and elaborate below.
+
+\subsection{Environmental Monitoring and Conservation}
+
+\subsubsection{Water Quality Assessment}
+Multiple studies \cite{23,24,25} demonstrate UWSN applications in monitoring water parameters including pH, temperature, dissolved oxygen, and chemical contaminants. These systems enable real-time water quality assessment in:
+\begin{itemize}
+    \item \textbf{Aquaculture:} Monitoring fish farm conditions to optimize growth and prevent disease
+    \item \textbf{Reservoirs:} Ensuring drinking water safety and quality
+    \item \textbf{Rivers and Lakes:} Tracking pollution sources and environmental impact
+\end{itemize}
+
+\subsubsection{Marine Ecosystem Monitoring}
+UWSNs facilitate non-intrusive monitoring of marine ecosystems \cite{26,27,31}:
+\begin{itemize}
+    \item Coral reef health assessment and bleaching detection
+    \item Marine life behavior tracking and population studies
+    \item Ecosystem response to climate change and human activities
+\end{itemize}
+
+\subsubsection{Disaster Prevention and Management}
+Early warning systems for natural disasters represent critical UWSN applications \cite{34,35,36}:
+\begin{itemize}
+    \item \textbf{Tsunami Detection:} Using seismic pressure sensors to detect underwater earthquakes
+    \item \textbf{Flood Monitoring:} River level monitoring and flood prediction systems
+    \item \textbf{Oil Spill Detection:} Real-time monitoring of pipeline leaks and spill tracking
+\end{itemize}
+
+\subsection{Resource Exploration and Industrial Applications}
+
+\subsubsection{Underwater Resource Mapping}
+UWSNs enable systematic exploration of underwater resources \cite{32}:
+\begin{itemize}
+    \item Mineral deposit identification and characterization
+    \item Oil and gas reservoir monitoring
+    \item Renewable energy potential assessment (tidal, thermal)
+\end{itemize}
+
+\subsubsection{Infrastructure Monitoring}
+Critical infrastructure monitoring applications include \cite{33}:
+\begin{itemize}
+    \item Pipeline integrity monitoring and leak detection
+    \item Cable route surveying and maintenance
+    \item Offshore structure health monitoring
+\end{itemize}
+
+\subsection{Military and Security Applications}
+
+\subsubsection{Surveillance and Reconnaissance}
+UWSNs provide covert monitoring capabilities \cite{39,40}:
+\begin{itemize}
+    \item Harbor and coastal security monitoring
+    \item Strategic waterway surveillance
+    \item Unauthorized activity detection
+\end{itemize}
+
+\subsubsection{Mine and Submarine Detection}
+Advanced detection systems \cite{38,39} utilize:
+\begin{itemize}
+    \item Acoustic signature analysis for mine detection
+    \item Magnetic anomaly detection for submarine tracking
+    \item Pattern recognition for threat identification
+\end{itemize}
+\begin{table}[htbp]
+\caption{Comparative Analysis of UWSN Applications}
+\label{table:applications}
+\centering
+\begin{tabular}{|p{2cm}|p{1cm}|p{1cm}|p{2.2cm}|p{2.2cm}|}
+\hline
+\textbf{Application} & \textbf{Architec.} & \textbf{Deploym.} & \textbf{Key Advantages} & \textbf{Limits} \\
+\hline
+Water Quality \cite{23} & 1D & Pool & Real-time monitoring, High awareness & High cost, Limited deployment \\
+\hline
+Marine Life \cite{26} & 3D & Sea & Efficient bandwidth usage, Extended battery life & Edge nodes not considered \\
+\hline
+Fish Farms \cite{28} & 2D & River & Load traffic reduction, Scalable & Inaccurate readings, Limited range \\
+\hline
+Tsunami Detection \cite{36} & 3D & Ocean & Easy adaptation, Reliable detection & Limited energy efficiency \\
+\hline
+Oil Spill \cite{37} & 2D & Sea & Accurate detection, Real-time monitoring & Performance degrades with waves \\
+\hline
+Military Surveillance \cite{40} & 3D & Seabed & Maximum 3D coverage, Covert operations & Non-autonomous, Complex setup \\
+\hline
+\end{tabular}
+\end{table}
+
+\section{Node Deployment Strategies}
+
+Node deployment fundamentally influences network topology, coverage, connectivity, and lifetime. The survey categorizes deployment techniques into three primary classes, each with distinct characteristics and applications.
+
+\subsection{Static Deployment}
+Static deployment involves predetermined node placement where positions remain fixed after initial deployment.
+
+\textbf{Characteristics:}
+\begin{itemize}
+    \item Predictable network topology
+    \item Simplified routing protocols
+    \item Potential coverage gaps
+    \item Vulnerable to node failures
+\end{itemize}
+
+\textbf{Optimization Approaches:}
+\begin{itemize}
+    \item Coverage maximization through strategic placement
+    \item Energy consumption balancing
+    \ulti-hop path optimization
+    \item Cluster head selection algorithms
+\end{itemize}
+
+\textbf{Applications:} Long-term monitoring stations, fixed infrastructure monitoring.
+
+\subsection{Self-Adjusted Deployment}
+This approach allows limited node mobility post-deployment to optimize network performance.
+
+\textbf{Adjustment Mechanisms:}
+\begin{itemize}
+    \item Buoyancy control systems
+    \item Tethered nodes with adjustable lengths
+    \item Limited propulsion systems
+\end{itemize}
+
+\textbf{Benefits:}
+\begin{itemize}
+    \item Improved coverage through position optimization
+    \item Enhanced connectivity
+    \item Reduced coverage overlaps
+    \item Adaptive to environmental changes
+\end{itemize}
+
+\textbf{Challenges:}
+\begin{itemize}
+    \item Increased complexity
+    \item Higher energy consumption for mobility
+    \item Coordination overhead
+\end{itemize}
+
+\subsection{Movement-Assisted Deployment}
+Utilizing mobile nodes (AUVs, ROVs) for dynamic deployment and data collection.
+
+\textbf{Mobile Element Types:}
+\begin{itemize}
+    \item \textbf{Data Mules:} Periodic data collection from static nodes
+    \item \textbf{Patrol Vehicles:} Continuous monitoring of specific areas
+    \item \textbf{Deployment Assistants:} Precise node placement and recovery
+\end{itemize}
+
+\textbf{Advantages:}
+\begin{itemize}
+    \item Maximum coverage area
+    \item Adaptive to mission requirements
+    \item Fault tolerance through mobility
+    \item Efficient data collection
+\end{itemize}
+
+\textbf{Limitations:}
+\begin{itemize}
+    \item Highest cost and complexity
+    \item Limited by vehicle endurance
+    \item Communication coordination challenges
+\end{itemize}
+
+\begin{table}[htbp]
+\caption{Comparative Analysis of Deployment Techniques}
+\label{table:deployment}
+\centering
+\begin{tabular}{|p{1.5cm}|p{2cm}|p{2.2cm}|p{1.8cm}|p{2cm}|p{2.2cm}|}
+\hline
+\textbf{Reference} & \textbf{Deployment Type} & \textbf{Objective} & \textbf{Application} & \textbf{Merits} & \textbf{Demerits} \\
+\hline
+\cite{49} & Static & Minimize overlap & Pollution monitoring & Low energy consumption & Complexity varies \\
+\hline
+\cite{52} & Self-adjusted & Maximize coverage & Ocean monitoring & Low computation & High energy use \\
+\hline
+\cite{55} & Movement-assisted & Increase coverage & Mobile UWSNs & Accurate positioning & High energy use \\
+\hline
+\cite{56} & Movement-assisted & Reduce travel time & Load balancing & Fault detection & Increased energy \\
+\hline
+\end{tabular}
+\end{table}
+
+\section{Routing Protocols in UWSNs}
+
+Routing represents one of the most challenging aspects of UWSN design due to the unique characteristics of underwater environments. The survey comprehensively analyzes numerous routing protocols, which we categorize and elaborate below.
+
+\subsection{Geographic-Based Routing Protocols}
+
+\subsubsection{Pressure-Based Routing \cite{58}}
+This innovative approach utilizes depth information for routing decisions, naturally guiding data toward the surface.
+
+\textbf{Key Features:}
+\begin{itemize}
+    \item Depth-based forwarding decisions
+    \item Recovery mechanisms for local maxima
+    \item Minimal control overhead
+    \item Energy-efficient path selection
+\end{itemize}
+
+\textbf{Performance:} Demonstrates excellent delay characteristics and energy efficiency, though may suffer from co-channel interference in dense deployments.
+
+\subsubsection{Cluster-Based Routing \cite{59,60}}
+Hierarchical organization through clustering optimizes energy consumption and network scalability.
+
+\textbf{Architectural Elements:}
+\begin{itemize}
+    \item \textbf{Ordinary Nodes:} Basic sensing and data transmission
+    \item \textbf{Cluster Heads:} Data aggregation and coordination
+    \item \textbf{Courier Nodes:} Mobile data collection elements
+\end{itemize}
+
+\textbf{Variants:}
+\begin{itemize}
+    \item Temporary clustering for dynamic environments
+    \item Grid-based clustering for structured deployments
+    \item K-means clustering for optimal group formation
+\end{itemize}
+
+\subsubsection{Location-Based Routing \cite{65,66}}
+Utilizing precise node coordinates for optimal path calculation.
+
+\textbf{Approaches:}
+\begin{itemize}
+    \item Fitness-based routing considering multiple parameters
+    \item Mobicast routing for mobile sink scenarios
+    \item Minimum spanning tree-based efficient paths
+\end{itemize}
+
+\subsection{Non-Geographic Routing Protocols}
+
+\subsubsection{Multipath Routing \cite{78}}
+Creating multiple redundant paths enhances reliability and fault tolerance.
+
+\textbf{Techniques:}
+\begin{itemize}
+    \item Hamming codes for error correction
+    \item Markov models for reliability estimation
+    \item Forward error correction mechanisms
+\end{itemize}
+
+\subsubsection{Multi-Layered Routing Protocol (MRP) \cite{77}}
+Hierarchical organization with super nodes simplifies routing in large-scale deployments.
+
+\textbf{Architecture:}
+\begin{itemize}
+    \item Layer-based network organization
+    \item Super nodes with extended capabilities
+    \item Reduced routing complexity
+    \item Energy-efficient data forwarding
+\end{itemize}
+
+\subsection{Advanced and Hybrid Approaches}
+
+\subsubsection{Machine Learning Based Routing}
+Emerging approaches incorporate artificial intelligence for adaptive routing:
+
+\textbf{Q-learning Approaches \cite{69,70}:}
+\begin{itemize}
+    \item Reinforcement learning for optimal path selection
+    \item Adaptive to changing network conditions
+    \item Reduced need for complete network knowledge
+\end{itemize}
+
+\textbf{Ant Colony Optimization \cite{71}:}
+\begin{itemize}
+    \item Bio-inspired routing algorithms
+    \item Pheromone-based path reinforcement
+    \item Adaptive to network topology changes
+\end{itemize}
+
+\subsubsection{Cross-Layer Routing \cite{68}}
+Integrating multiple protocol layers for optimized performance:
+
+\textbf{Benefits:}
+\begin{itemize}
+    \item Improved energy efficiency
+    \item Enhanced reliability
+    \item Better quality of service
+    \item Adaptive to channel conditions
+\end{itemize}
+
+\begin{table}[htbp]
+\caption{Performance Analysis of Routing Protocols}
+\label{table:routing}
+\centering
+\begin{tabular}{|p{1.8cm}|p{1.2cm}|p{1.5cm}|p{1.5cm}|p{1.2cm}|p{1.2cm}|}
+\hline
+\textbf{Protocol/Year} & \textbf{Nodes} & \textbf{Reliability} & \textbf{Energy Efficiency} & \textbf{Delivery Ratio} & \textbf{E2ED} \\
+\hline
+Pressure Routing \cite{58} & 100-400 & High & Low & High & Low \\
+\hline
+Cluster Routing \cite{59} & 150-350 & High & Fair & Fair & High \\
+\hline
+Fitness Routing \cite{65} & 10-250 & Fair & Fair & Fair & Low \\
+\hline
+Q-learning \cite{69} & Various & Fair & Fair & High & High \\
+\hline
+Cross-layer \cite{68} & 50 & Fair & Fair & Fair & Low \\
+\hline
+CMSE2R \cite{64} & 300 & Low & Fair & Low & High \\
+\hline
+\end{tabular}
+\end{table}
+
+\section{Performance Metrics and Evaluation}
+
+Comprehensive evaluation of UWSN protocols requires multiple performance metrics that capture different aspects of network behavior.
+
+\subsection{Energy Efficiency Metrics}
+
+\subsubsection{Network Lifetime}
+Defined as the time until the first node exhausts its energy, this metric determines network sustainability.
+
+\textbf{Factors Influencing Lifetime:}
+\begin{itemize}
+    \item Transmission power levels
+    \item Routing path selection
+    \item Sleep-wake scheduling
+    \item Data aggregation efficiency
+\end{itemize}
+
+\subsubsection{Energy Consumption Patterns}
+Analysis of energy distribution across:
+\begin{itemize}
+    \item Communication vs computation energy
+    \item Node-level vs network-level consumption
+    \item Temporal energy usage variations
+\end{itemize}
+
+\subsection{Communication Quality Metrics}
+
+\subsubsection{Packet Delivery Ratio (PDR)}
+The ratio of successfully delivered packets to total transmitted packets, indicating reliability.
+
+\textbf{Influencing Factors:}
+\begin{itemize}
+    \item Channel conditions and noise levels
+    \item Error correction capabilities
+    \item Routing protocol reliability
+    \item Network congestion levels
+\end{itemize}
+
+\subsubsection{End-to-End Delay (E2ED)}
+Total latency from source to destination, critical for time-sensitive applications.
+
+\textbf{Delay Components:}
+\begin{itemize}
+    \item Propagation delay (dominant in UWSNs)
+    \item Transmission delay
+    \item Processing delay
+    \item Queuing delay
+\end{itemize}
+
+\subsection{Coverage and Connectivity Metrics}
+
+\subsubsection{Area Coverage}
+Percentage of target area within sensing range of at least one sensor node.
+
+\textbf{Optimization Techniques:}
+\begin{itemize}
+    \item Strategic node placement
+    \item Mobility-assisted coverage
+    \item Sleep-wake scheduling for coverage maintenance
+\end{itemize}
+
+\subsubsection{Network Connectivity}
+Ability of all nodes to reach surface stations through single or multi-hop paths.
+
+\textbf{Connectivity Measures:}
+\begin{itemize}
+    \item Node degree distribution
+    \item Path existence probability
+    \item Network partitioning analysis
+\end{itemize}
+
+\section{Research Challenges and Future Directions}
+
+Despite significant advancements, numerous challenges remain unresolved in UWSN research.
+
+\subsection{Fundamental Technical Challenges}
+
+\subsubsection{Energy Management}
+\begin{itemize}
+    \item Limited battery capacity and difficult replacement
+    \item Energy harvesting in underwater environments
+    \item Optimal energy distribution across network functions
+    \item Trade-offs between performance and energy consumption
+\end{itemize}
+
+\subsubsection{Communication Reliability}
+\begin{itemize}
+    \item High error rates in acoustic channels
+    \item Dynamic channel characteristics
+    \item Limited bandwidth availability
+    \item Multi-path and fading effects
+\end{itemize}
+
+\subsubsection{Localization and Navigation}
+\begin{itemize}
+    \item GPS unavailability underwater
+    \item Accurate node positioning requirements
+    \item Mobile node navigation and control
+    \item Coordinate system maintenance
+\end{itemize}
+
+\subsection{System-Level Challenges}
+
+\subsubsection{Scalability and Density}
+\begin{itemize}
+    \item Network performance with increasing node count
+    \item Optimal node density for specific applications
+    \item Coordination in large-scale deployments
+    \item Hierarchical organization efficiency
+\end{itemize}
+
+\subsubsection{Interoperability and Standards}
+\begin{itemize}
+    \item Heterogeneous device integration
+    \item Protocol standardization needs
+    \item Cross-platform compatibility
+    \item Multi-vendor system integration
+\end{itemize}
+
+\subsection{Emerging Research Directions}
+
+\subsubsection{Artificial Intelligence Integration}
+\begin{itemize}
+    \item Machine learning for adaptive routing
+    \item Predictive maintenance using AI
+    \item Intelligent data fusion and processing
+    \item Cognitive acoustic networking
+\end{itemize}
+
+\subsubsection{Advanced Energy Solutions}
+\begin{itemize}
+    \item Underwater energy harvesting techniques
+    \item Wireless power transfer possibilities
+    \item Ultra-low power design approaches
+    \item Energy-aware protocol design
+\end{itemize}
+
+\subsubsection{Security and Privacy}
+\begin{itemize}
+    \item Secure communication in hostile environments
+    \item Privacy preservation in monitoring applications
+    \item Attack detection and prevention
+    \item Trust management in distributed networks
+\end{itemize}
+
+\section{Simulation Results and Analysis}
+In addition to the survey-based analysis, we implemented and simulated three underwater networking scenarios using MATLAB: (i) GA-based cluster routing for energy-efficient UWSNs, (ii) a cross-layer routing approach, and (iii) a depth-based routing (DBR) scenario using an underwater acoustic setting similar to UANSim. This section summarises the key observations from these simulations.
+
+\subsection{GA-Based Cluster Routing (UWSN\_GA\_ClusterRouting)}
+
+In the first implementation, a GA-based cluster routing protocol was used to select energy-efficient cluster heads (CHs) in a 2D UWSN deployment. The genetic algorithm minimises the estimated per-round energy cost by optimising the CH set, leading to more balanced energy consumption across nodes.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.9\linewidth]{ga_cluster.png}
+\caption{GA-based cluster formation in UWSN.}
+\label{fig:ga_cluster}
+\end{figure}
+
+Fig.~\ref{fig:ga_cluster} shows the spatial distribution of nodes where a subset is selected as CHs and forwards aggregated data to the sink.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.9\linewidth]{ga_energy.png}
+\caption{Residual node energy vs.~rounds for GA-based routing.}
+\label{fig:ga_energy}
+\end{figure}
+
+Fig.~\ref{fig:ga_energy} illustrates the gradual energy decay of individual nodes across simulation rounds. The smooth and relatively uniform slopes indicate that the GA-based CH selection distributes the forwarding load fairly well, thereby extending the overall network lifetime.
+
+\subsection{Cross-Layer Routing (UWSN\_CrossLayerRouting)}
+
+The second implementation focuses on a cross-layer routing approach, where information from multiple layers (physical, MAC, and network) is jointly exploited to improve performance. This generally improves throughput and adaptability to channel conditions but can increase protocol complexity and control overhead.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.9\linewidth]{crosslayer_nodes.png}
+\caption{Node distribution for cross-layer routing scenario.}
+\label{fig:crosslayer_nodes}
+\end{figure}
+
+Fig.~\ref{fig:crosslayer_nodes} represents the deployed nodes for the cross-layer scenario.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.9\linewidth]{crosslayer_energy.png}
+\caption{Residual energy vs.~rounds for cross-layer routing.}
+\label{fig:crosslayer_energy}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.9\linewidth]{crosslayer_alive.png}
+\caption{Alive nodes vs.~rounds for cross-layer routing.}
+\label{fig:crosslayer_alive}
+\end{figure}
+
+Figs.~\ref{fig:crosslayer_energy} and \ref{fig:crosslayer_alive} show that, although the cross-layer design can achieve better utilisation of the channel, the energy of certain nodes depletes faster due to heavier forwarding roles. As a result, the first node dies earlier compared to the GA-based clustering case, highlighting a trade-off between performance and network lifetime.
+
+\subsection{Depth-Based Routing Scenario (UANSim-like / DBR)}
+
+The third implementation emulates a depth-based routing (DBR) strategy, where forwarding decisions depend primarily on node depth information (pressure level). Packets are greedily forwarded toward nodes with lower depth (closer to the surface), which naturally guides traffic towards the sink without requiring full location information.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.9\linewidth]{uan_node_distribution.png}
+\caption{Node distribution for depth-based routing scenario.}
+\label{fig:uan_nodes}
+\end{figure}
+
+Fig.~\ref{fig:uan_nodes} shows the node placement in a DBR-like setting, where nodes at different depths participate in upward data forwarding.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.9\linewidth]{uan_metrics.png}
+\caption{Combined metrics (alive nodes, energy, throughput) for depth-based routing.}
+\label{fig:uan_metrics}
+\end{figure}
+
+Fig.~\ref{fig:uan_metrics} aggregates key metrics such as the number of alive nodes, average residual energy and cumulative throughput over time. DBR offers very low control overhead and simple forwarding, but some redundancy and uneven load can still lead to moderate energy inefficiency compared to GA-based clustering.
+
+\subsection{Comparative Discussion of Implementations}
+
+Table~\ref{table:sim_comparison} summarises the qualitative comparison of the three implemented approaches, based on the observed MATLAB simulation behaviour.
+
+\begin{table}[htbp]
+\caption{Qualitative Comparison of Implemented Routing Approaches}
+\label{table:sim_comparison}
+\centering
+\begin{tabular}{|p{1.9cm}|p{1.4cm}|p{1.4cm}|p{1.4cm}|p{1.6cm}|}
+\hline
+\textbf{Approach} & \textbf{Energy Efficiency} & \textbf{Lifetime} & \textbf{Protocol Overhead} & \textbf{Complexity} \\
+\hline
+GA-based Cluster Routing & High & High & Medium & High \\
+\hline
+Cross-layer Routing & Medium & Low--Medium & High & High \\
+\hline
+Depth-based Routing (DBR) & Medium & Medium & Low & Low \\
+\hline
+\end{tabular}
+\end{table}
+
+From Table~\ref{table:sim_comparison}, GA-based clustering emerges as the most energy-efficient and lifetime-oriented solution, at the cost of higher algorithmic complexity. Cross-layer routing offers better adaptation to channel conditions but drains some nodes earlier. DBR remains attractive for its simplicity and low overhead, making it suitable for sparse or resource-constrained underwater deployments.
+
+\section{Conclusion}
+
+This comprehensive analysis of Gola and Gupta's survey on Underwater Wireless Sensor Networks has provided detailed insights into the architecture, applications, deployment strategies, and routing protocols that define this challenging research domain. UWSNs represent a critical technology for exploring and monitoring the 71\% of our planet covered by water, enabling applications ranging from environmental conservation to national security.
+
+The unique characteristics of underwater acoustic communication, including high propagation delays, limited bandwidth, and complex channel conditions, necessitate specialized approaches distinct from terrestrial wireless networks. The architectural evolution from simple 1D AUV-based systems to sophisticated 4D hybrid networks demonstrates the field's maturation and increasing capability.
+
+Deployment strategies have evolved from static placements to intelligent self-adjusting and movement-assisted approaches, optimizing coverage and connectivity while managing energy constraints. Routing protocols have similarly advanced, incorporating geographic information, clustering hierarchies, and increasingly, artificial intelligence techniques to overcome the challenges of underwater environments.
+
+Despite significant progress, substantial challenges remain in energy management, communication reliability, localization, and scalability. Future research directions point toward greater integration of AI techniques, advanced energy solutions, and enhanced security measures. As technology advances, UWSNs will play an increasingly vital role in understanding and utilizing our planet's aquatic resources, making this field both challenging and rewarding for researchers and practitioners alike.
+
+\section*{GitHub Repository}
+The complete LaTeX source code, implementation examples, simulation codes, and additional resources for this comprehensive analysis are available in our public GitHub repository:\\
+\url{https://github.com/TusharJiShukla/CN.git}
+
+\section*{Acknowledgment}
+We express our sincere gratitude to our professor for invaluable guidance and mentorship throughout this project. We also acknowledge the foundational work of Kamal Kumar Gola and Bhumika Gupta, whose comprehensive survey paper \cite{gola2020} provided the essential framework and insights for our detailed analysis. Our appreciation extends to the research community whose pioneering work continues to advance the field of underwater wireless sensor networks.
+
+\bibliographystyle{IEEEtran}
+\begin{thebibliography}{1}
+
+\bibitem{gola2020}
+K.~K. Gola and B.~Gupta, ``Underwater sensor networks: Comparative analysis on applications, deployment and routing techniques,'' \emph{IET Communications}, vol.~14, no.~17, pp.~2859--2870, 2020.
+
+\bibitem{23}
+Reference for water quality monitoring application.
+
+\bibitem{24}
+Reference for drinking water quality verification.
+
+\bibitem{25}
+Reference for river water quality monitoring.
+
+\bibitem{26}
+Reference for ACME Net project for marine monitoring.
+
+\bibitem{27}
+Reference for SEMAT technology.
+
+\bibitem{28}
+Reference for fish farm monitoring system.
+
+\bibitem{31}
+Reference for intelligent buoy system for coral reefs.
+
+\bibitem{32}
+Reference for mineral resource discovery.
+
+\bibitem{33}
+Reference for oil and gas pipeline monitoring.
+
+\bibitem{34}
+Reference for flood monitoring using acoustic UWSNs.
+
+\bibitem{35}
+Reference for robust flood detection system.
+
+\bibitem{36}
+Reference for tsunami detection framework.
+
+\bibitem{37}
+Reference for oil spill detection sensor.
+
+\bibitem{38}
+Reference for mine detection using pattern analysis.
+
+\bibitem{39}
+Reference for submarine detection using AUVs.
+
+\bibitem{40}
+Reference for underwater surveillance architecture.
+
+\bibitem{49}
+Reference for static deployment technique.
+
+\bibitem{52}
+Reference for self-adjusting deployment.
+
+\bibitem{55}
+Reference for movement-assisted deployment.
+
+\bibitem{56}
+Reference for AUV-based deployment.
+
+\bibitem{58}
+Reference for pressure-based routing.
+
+\bibitem{59}
+Reference for temporary cluster-based routing.
+
+\bibitem{60}
+Reference for hierarchical multipath routing.
+
+\bibitem{64}
+Reference for CMSE2R routing protocol.
+
+\bibitem{65}
+Reference for energy-efficient fitness-based routing.
+
+\bibitem{66}
+Reference for Mobicast routing algorithm.
+
+\bibitem{67}
+Reference for reliable energy-efficient routing.
+
+\bibitem{68}
+Reference for cross-layer routing protocol.
+
+\bibitem{69}
+Reference for Q-learning based routing.
+
+\bibitem{70}
+Reference for game-theoretic distributed routing.
+
+\bibitem{71}
+Reference for QLACO routing protocol.
+
+\bibitem{72}
+Reference for void-hole mitigation routing.
+
+\bibitem{77}
+Reference for multi-layered routing protocol.
+
+\bibitem{78}
+Reference for reliable multipath communications.
+
+\end{thebibliography}
+
+\end{document}
